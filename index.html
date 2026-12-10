@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZISWAF - Masjid Al-Falah Grand Depok City</title>
+    <link
+      rel="icon"
+      type="image/jpg"
+      href="https://i.ibb.co.com/TBX2sKzW/Desain-tanpa-judul.png"
+    />
+
+    <link rel="stylesheet" href="ZISWAF.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <!-- HEADER -->
+    <header>
+      <div class="header-container">
+        <div class="logo-box">
+          <img src="Alfalah.jpg" alt="Logo Masjid Al-Falah GDC" />
+        </div>
+        <div class="header-title">
+          <h1>MASJID AL-FALAH GRAND DEPOK CITY</h1>
+          <p>
+            Sistem Penerimaan Zakat Fitrah, Zakat Maal, Infaq, Fidyah &amp;
+            Shadaqah
+          </p>
+        </div>
+        <div class="header-admin-box">
+          <button
+            type="button"
+            id="btn-toggle-admin"
+            class="btn-admin-login"
+            onclick="toggleModeAdmin()"
+          >
+            🔒 Login Admin
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MENU NAVIGASI -->
+    <nav>
+      <div class="nav-container">
+        <button class="nav-btn active" onclick="switchTab('tab-bayar', this)">
+          Bayar ZISWAF
+        </button>
+        <button
+          class="nav-btn admin-only"
+          style="display: none"
+          onclick="switchTab('tab-rekap', this)"
+        >
+          Rekap Harian
+        </button>
+        <button
+          class="nav-btn admin-only"
+          style="display: none"
+          onclick="switchTab('tab-total', this)"
+        >
+          Total Seluruh &amp; Rincian
+        </button>
+        <button class="nav-btn" onclick="switchTab('tab-nota', this)">
+          Nota / Kwitansi
+        </button>
+        <button
+          id="btn-tab-ramadhan"
+          class="nav-btn admin-only"
+          style="display: none"
+          onclick="bukaTabRamadhan(this)"
+        >
+          🌙 Laporan Ramadhan
+        </button>
+      </div>
+    </nav>
+    <main>
+      <!-- TAB 1: FORM PEMBAYARAN -->
+      <section id="tab-bayar" class="tab-section active">
+        <div class="card">
+          <h2 class="section-heading">
+            Pembayaran Zakat Fitrah, Zakat Maal, Infaq, Fidyah &amp; Shadaqah
+          </h2>
+          <p class="section-sub">
+            Lengkapi data kepala rumah tangga/penanggung jawab serta daftar nama
+            muzakki di bawah ini.
+          </p>
+
+          <form id="ziswaf-form">
+            <h3 class="sub-heading">
+              A. Data Diri (Penanggung Jawab / Kepala Rumah Tangga)
+            </h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="pj-nama"
+                  >Nama Penanggung Jawab / Kepala Keluarga *</label
+                >
+                <input
+                  type="text"
+                  id="pj-nama"
+                  placeholder="Contoh: Ahmad Fauzi"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="pj-hp">No. Handphone / WhatsApp *</label>
+                <input
+                  type="tel"
+                  id="pj-hp"
+                  placeholder="0812xxxxxxxx"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="pj-email">Email</label>
+                <input
+                  type="email"
+                  id="pj-email"
+                  placeholder="nama@email.com"
+                />
+              </div>
+              <div class="form-group">
+                <label for="tgl-bayar">Tanggal Pembayaran Zakat *</label>
+                <input type="date" id="tgl-bayar" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pj-alamat">Alamat Lengkap *</label>
+              <textarea
+                id="pj-alamat"
+                rows="2"
+                placeholder="Cluster / Blok / No. Rumah, Grand Depok City"
+                required
+              ></textarea>
+            </div>
+
+            <!-- NAMA MUZAKKI DINAMIS -->
+            <h3 class="sub-heading mt-section">
+              B. Daftar Nama Muzakki (Pembayar Zakat)
+            </h3>
+            <div class="muzakki-wrapper">
+              <div id="muzakki-list">
+                <div class="muzakki-row">
+                  <input
+                    type="text"
+                    class="muzakki-input"
+                    placeholder="Nama Muzakki 1 (Wajib diisi)"
+                    required
+                  />
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline"
+                onclick="tambahMuzakki()"
+              >
+                + Tambah Nama Muzakki
+              </button>
+              <small class="helper-text"
+                >*Klik tombol di atas untuk menambah anggota keluarga yang
+                menunaikan zakat.</small
+              >
+            </div>
+
+            <!-- PILIHAN YANG INGIN DITUNAIKAN -->
+            <h3 class="sub-heading mt-section">
+              C. Pilihan yang Ingin Ditunaikan
+            </h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fitrah-beras">Zakat Fitrah — Beras (kg)</label>
+                <div class="input-addon suffix">
+                  <input
+                    type="number"
+                    id="fitrah-beras"
+                    min="0"
+                    step="0.1"
+                    placeholder="0"
+                    oninput="hitungTotal()"
+                  />
+                  <span>kg</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fitrah-uang"
+                  >Zakat Fitrah — Uang (Titip beli beras)</label
+                >
+                <div class="input-addon">
+                  <span>Rp</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="fitrah-uang"
+                    class="input-uang"
+                    placeholder="0"
+                    oninput="formatInputUang(this)"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="zakat-maal">Zakat Maal</label>
+                <div class="input-addon">
+                  <span>Rp</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="zakat-maal"
+                    class="input-uang"
+                    placeholder="0"
+                    oninput="formatInputUang(this)"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="shadaqah">Shadaqah</label>
+                <div class="input-addon">
+                  <span>Rp</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="shadaqah"
+                    class="input-uang"
+                    placeholder="0"
+                    oninput="formatInputUang(this)"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fidyah">Fidyah</label>
+                <div class="input-addon">
+                  <span>Rp</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="fidyah"
+                    class="input-uang"
+                    placeholder="0"
+                    oninput="formatInputUang(this)"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="infaq-pembangunan">Infaq Pembangunan</label>
+                <div class="input-addon">
+                  <span>Rp</span>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    id="infaq-pembangunan"
+                    class="input-uang"
+                    placeholder="0"
+                    oninput="formatInputUang(this)"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="summary-bar">
+              <div>
+                <div class="total-text">
+                  Total Nominal Uang: <span id="preview-total-uang">Rp 0</span>
+                </div>
+                <div class="total-sub">
+                  Total Beras: <strong id="preview-total-beras">0 kg</strong> |
+                  Jumlah Muzakki:
+                  <strong id="preview-jml-muzakki">1 orang</strong>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg">
+                Lanjut
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 2: REKAP HARIAN -->
+      <section id="tab-rekap" class="tab-section">
+        <div class="card">
+          <div class="toolbar-header">
+            <div>
+              <h2 class="section-heading">Rekap Harian Penerimaan ZISWAF</h2>
+              <p class="section-sub mb-0">
+                Pantau transaksi harian berdasarkan tanggal pembayaran.
+              </p>
+            </div>
+            <div
+              class="toolbar-actions"
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                align-items: center;
+              "
+            >
+              <select
+                id="mode-filter-rekap"
+                onchange="ubahModeFilterRekap()"
+                style="
+                  padding: 8px 12px;
+                  border: 1px solid #cbd5e1;
+                  border-radius: 8px;
+                  font-weight: 600;
+                  font-size: 13px;
+                  background: #fff;
+                  color: #1e293b;
+                "
+              >
+                <option value="semua">Semua Tanggal</option>
+                <option value="satuan">Per Tanggal</option>
+                <option value="rentang">Dari Tanggal - Sampai Tanggal</option>
+              </select>
+
+              <input
+                type="date"
+                id="filter-tanggal"
+                onchange="renderRekapHarian()"
+                style="display: none"
+              />
+
+              <div
+                id="box-rentang-rekap"
+                style="display: none; align-items: center; gap: 6px"
+              >
+                <input
+                  type="date"
+                  id="rekap-tgl-mulai"
+                  onchange="renderRekapHarian()"
+                />
+                <span style="font-size: 13px; font-weight: 600; color: #475569"
+                  >s.d.</span
+                >
+                <input
+                  type="date"
+                  id="rekap-tgl-selesai"
+                  onchange="renderRekapHarian()"
+                />
+              </div>
+
+              <button class="btn btn-primary" onclick="exportCSV()">
+                Ekspor Data Excel
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="rekap-summary-cards"></div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>No. Nota</th>
+                  <th>Tanggal</th>
+                  <th>Penanggung Jawab</th>
+                  <th>Muzakki</th>
+                  <th>Beras (kg)</th>
+                  <th>Total Uang</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rekap-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TOTAL SELURUH & BAGAN -->
+      <section id="tab-total" class="tab-section">
+        <div class="card">
+          <div class="toolbar-header">
+            <div>
+              <h2 class="section-heading">
+                Total Keseluruhan Dana &amp; Beras Masuk
+              </h2>
+              <p class="section-sub mb-0">
+                Akumulasi seluruh dana ZISWAF yang tercatat di Masjid Al-Falah
+                GDC.
+              </p>
+            </div>
+            <button class="btn btn-danger" onclick="hapusSemuaData()">
+              Reset Semua Data
+            </button>
+          </div>
+
+          <div class="stats-grid" id="total-all-cards"></div>
+          <!-- RINCIAN JUMLAH MUZAKKI PER KATEGORI -->
+          <h3 class="muzakki-section-title">
+            Rincian Jumlah Muzakki / Donatur per Kategori
+          </h3>
+          <div class="muzakki-stats-grid">
+            <div class="muzakki-card border-fitrah-beras">
+              <span class="muzakki-label">Muzakki Zakat Fitrah (Beras)</span>
+              <h2 id="muz-fitrah-beras" class="muzakki-value">0 Orang</h2>
+            </div>
+
+            <div class="muzakki-card border-fitrah-uang">
+              <span class="muzakki-label">Muzakki Zakat Fitrah (Tunai)</span>
+              <h2 id="muz-fitrah-uang" class="muzakki-value">0 Orang</h2>
+            </div>
+
+            <div class="muzakki-card border-maal">
+              <span class="muzakki-label">Muzakki Zakat Maal</span>
+              <h2 id="muz-maal" class="muzakki-value">0 Orang</h2>
+            </div>
+
+            <div class="muzakki-card border-shadaqah">
+              <span class="muzakki-label">Donatur Shadaqah</span>
+              <h2 id="muz-shadaqah" class="muzakki-value">0 Orang</h2>
+            </div>
+
+            <div class="muzakki-card border-fidyah">
+              <span class="muzakki-label">Pembayar Fidyah</span>
+              <h2 id="muz-fidyah" class="muzakki-value">0 Orang</h2>
+            </div>
+
+            <div class="muzakki-card border-infaq">
+              <span class="muzakki-label">Donatur Infaq Pembangunan</span>
+              <h2 id="muz-infaq" class="muzakki-value">0 Orang</h2>
+            </div>
+
+            <!-- KOTAK KESELURUHAN JUMLAH MUZAKKI (PISAH BERAS & TUNAI) -->
+            <div class="muzakki-card-total">
+              <span class="muzakki-total-label"
+                >Total Keseluruhan Muzakki / Donatur</span
+              >
+              <h2 id="muz-total-semua" class="muzakki-total-value">0 Orang</h2>
+              <div id="muz-pisah-metode" class="muzakki-total-split">
+                Zakat Beras: <strong>0 Orang</strong> &nbsp;|&nbsp; ZISWAF Tunai
+                (Uang): <strong>0 Orang</strong>
+              </div>
+            </div>
+          </div>
+          <h3 class="chart-title">
+            Bagan Distribusi Dana per Kategori (Rupiah)
+          </h3>
+          <div class="chart-box" id="chart-container"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: NOTA / KWITANSI -->
+      <section id="tab-nota" class="tab-section">
+        <div class="card">
+          <div class="toolbar-header no-print">
+            <div>
+              <h2 class="section-heading">Nota / Kwitansi Pembayaran Resmi</h2>
+              <p class="section-sub mb-0">
+                Pilih nomor transaksi untuk mencetak bukti tanda terima ZISWAF.
+              </p>
+            </div>
+            <div class="toolbar-actions">
+              <select
+                id="select-nota"
+                onchange="tampilkanNotaDipilih()"
+              ></select>
+              <button class="btn btn-primary" onclick="window.print()">
+                Cetak Kwitansi
+              </button>
+              <button
+                type="button"
+                class="btn btn-wa"
+                onclick="kirimWAKeJamaah()"
+              >
+                Kirim Nota ke WA Jama'ah
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline"
+                onclick="kirimWAKeAdmin()"
+              >
+                Lapor WA Admin
+              </button>
+            </div>
+          </div>
+
+          <div id="receipt-printable" class="receipt-box">
+            <div class="empty-state">
+              Belum ada transaksi yang dipilih atau tercatat. Silakan lakukan
+              pembayaran terlebih dahulu.
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- TAB 5: LAPORAN RAMADHAN -->
+      <section id="tab-ramadhan" class="tab-section"></section>
+    </main>
+
+    <!-- MODAL PEMBAYARAN 3 LANGKAH (METODE -> KONFIRMASI -> STATUS) -->
+    <div id="modal-barcode" class="modal-overlay">
+      <div class="pay-modal-card">
+        <!-- Top Bar -->
+        <div class="pay-topbar">
+          <button
+            type="button"
+            class="pay-back-btn"
+            id="btn-step-back"
+            onclick="kembaliStep()"
+          >
+            &#8592;
+          </button>
+          <span id="pay-topbar-title">Pilih Metode Pembayaran</span>
+          <button type="button" class="pay-close-btn" onclick="tutupModal()">
+            &#10005;
+          </button>
+        </div>
+
+        <!-- Stepper 3 Tahap -->
+        <div class="pay-stepper">
+          <span id="step-lbl-1" class="step-item active"
+            >Metode Pembayaran</span
+          >
+          <span class="step-arrow">&gt;</span>
+          <span id="step-lbl-2" class="step-item">Konfirmasi</span>
+          <span class="step-arrow">&gt;</span>
+          <span id="step-lbl-3" class="step-item">Status Pembayaran</span>
+        </div>
+
+        <!-- TAHAP 1: PILIH METODE PEMBAYARAN -->
+        <div id="pay-step-1" class="pay-step-body">
+          <div class="method-option" onclick="pilihMetode('QRIS')">
+            <div class="method-left">
+              <div class="badge-qris">QRIS</div>
+              <div>
+                <div class="method-name">QRIS Barcode</div>
+                <div class="method-sub">
+                  Scan semua e-wallet &amp; mobile banking
+                </div>
+              </div>
+            </div>
+            <span class="method-arrow">&gt;</span>
+          </div>
+
+          <div class="method-option" onclick="pilihMetode('BSI')">
+            <div class="method-left">
+              <div class="badge-bsi">BSI</div>
+              <div>
+                <div class="method-name">BSI (Bank Syariah Indonesia)</div>
+                <div class="method-sub">
+                  Transfer Rekening Masjid Al-Falah GDC
+                </div>
+              </div>
+            </div>
+            <span class="method-arrow">&gt;</span>
+          </div>
+          <div class="method-option" onclick="pilihMetode('Beras Langsung')">
+            <div class="method-left">
+              <div class="badge-beras">BERAS</div>
+              <div>
+                <div class="method-name">Penyerahan Beras Langsung</div>
+                <div class="method-sub">
+                  Serahkan beras zakat ke panitia Masjid Al-Falah GDC
+                </div>
+              </div>
+            </div>
+            <span class="method-arrow">&gt;</span>
+          </div>
+
+          <div class="method-option" onclick="pilihMetode('Tunai Langsung')">
+            <div class="method-left">
+              <div class="badge-tunai">TUNAI</div>
+              <div>
+                <div class="method-name">Tunai Langsung (Cash)</div>
+                <div class="method-sub">
+                  Bayar uang tunai langsung ke petugas gerai Masjid Al-Falah GDC
+                </div>
+              </div>
+            </div>
+            <span class="method-arrow">&gt;</span>
+          </div>
+        </div>
+
+        <!-- TAHAP 2: KONFIRMASI JUMLAH -->
+        <div id="pay-step-2" class="pay-step-body" style="display: none">
+          <div class="pay-box-card">
+            <div class="pay-label-muted">Total Pembayaran</div>
+            <div class="pay-big-amount" id="step2-total">Rp 0</div>
+            <div class="pay-rincian-row">
+              <span class="check-icon">&#10003;</span>
+              <div>
+                <strong id="step2-jenis">ZISWAF Masjid Al-Falah GDC</strong>
+                <div class="pay-label-muted" id="step2-muzakki">
+                  Penanggung Jawab
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pay-box-card">
+            <div class="pay-label-muted">Metode Pembayaran</div>
+            <div id="step2-metode-badge" class="step2-badge-row"></div>
+            <div class="pay-label-muted" style="margin-top: 0.8rem">
+              Biaya Admin
+            </div>
+            <div style="font-weight: 700">Rp 0 (Gratis)</div>
+            <p class="pay-note-text" id="step2-petunjuk">
+              Dapatkan kode / nomor tujuan pembayaran setelah klik Bayar.
+            </p>
+          </div>
+
+          <button type="button" class="btn-pay-blue" onclick="keStep3()">
+            Bayar
+          </button>
+        </div>
+
+        <!-- TAHAP 3: STATUS PEMBAYARAN -->
+        <div id="pay-step-3" class="pay-step-body" style="display: none">
+          <div class="status-line">
+            Status Pembayaran :
+            <span class="status-pending">Belum Dibayar</span>
+          </div>
+
+          <div class="countdown-box">
+            <div style="font-size: 0.85rem; color: #334155">
+              Lakukan pembayaran dalam waktu
+            </div>
+            <div class="countdown-timer" id="pay-countdown">
+              23 Jam 59 Menit 59 Detik
+            </div>
+            <div class="countdown-deadline" id="pay-deadline"></div>
+          </div>
+
+          <div class="pay-box-card">
+            <div class="pay-label-muted">Jumlah yang harus dibayar</div>
+            <div class="copy-row">
+              <strong class="pay-big-amount" id="step3-total">Rp 0</strong>
+              <button
+                type="button"
+                class="btn-salin"
+                onclick="salinTeks('nominal')"
+              >
+                Salin
+              </button>
+            </div>
+          </div>
+
+          <!-- Konten Khusus BSI -->
+          <div id="step3-bsi-box" class="pay-box-card" style="display: none">
+            <div class="step2-badge-row" style="margin-bottom: 0.8rem">
+              <div class="badge-bsi">BSI</div>
+              <strong>BSI (Bank Syariah Indonesia)</strong>
+            </div>
+            <div class="pay-label-muted">Nomor Rekening Tujuan</div>
+            <div class="copy-row">
+              <strong class="rek-number">777 777 1218</strong>
+              <button
+                type="button"
+                class="btn-salin"
+                onclick="salinTeks('rek')"
+              >
+                Salin
+              </button>
+            </div>
+            <div class="pay-label-muted" style="margin-top: 0.4rem">
+              a.n. Masjid Al-Falah Grand Depok City
+            </div>
+          </div>
+
+          <!-- Konten Khusus QRIS -->
+          <div
+            id="step3-qris-box"
+            class="pay-box-card"
+            style="display: none; text-align: center"
+          >
+            <div style="font-weight: 700; margin-bottom: 0.5rem">
+              Scan QRIS AL - FALAH GDC
+            </div>
+            <img
+              src="barcode.jpeg"
+              alt="QRIS AL - FALAH GDC"
+              class="qris-image"
+              style="margin: 0 auto"
+            />
+          </div>
+
+          <div class="pay-box-card">
+            <div class="copy-row">
+              <span style="font-weight: 600">Nomor Invoice</span>
+              <strong id="step3-invoice">INV-000000</strong>
+            </div>
+          </div>
+
+          <!-- KOTAK UPLOAD BUKTI PEMBAYARAN (WAJIB) -->
+          <div class="pay-box-card upload-box">
+            <label for="bukti-bayar-input" class="upload-title">
+              Upload Bukti Pembayaran (Screenshot / Foto)
+              <span style="color: #dc2626">*</span>
+            </label>
+            <p class="pay-label-muted" style="margin-bottom: 0.6rem">
+              Wajib melampirkan bukti transfer BSI atau bukti scan QRIS sebelum
+              konfirmasi.
+            </p>
+            <input
+              type="file"
+              id="bukti-bayar-input"
+              accept="image/*"
+              onchange="prosesUploadBukti(this)"
+            />
+
+            <div
+              id="preview-bukti-wrapper"
+              style="display: none; margin-top: 0.8rem; text-align: center"
+            >
+              <img
+                id="preview-bukti-img"
+                src=""
+                alt="Preview Bukti Bayar"
+                class="preview-bukti-thumb"
+              />
+              <div
+                style="
+                  font-size: 0.78rem;
+                  color: #059669;
+                  font-weight: 600;
+                  margin-top: 0.3rem;
+                "
+              >
+                &#10003; Bukti pembayaran siap diverifikasi
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-batal-text" onclick="tutupModal()">
+            Batalkan Pembayaran
+          </button>
+          <button
+            type="button"
+            id="btn-konfirmasi-bayar"
+            class="btn-pay-blue"
+            onclick="konfirmasiPembayaran()"
+            disabled
+          >
+            Konfirmasi Sudah Bayar &amp; Cetak Nota
+          </button>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <h2>©️ DKM Masjid Al-Falah - by Creator Raystudio</h2>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="ZISWAF.js"></script>
+  </body>
+</html>
