@@ -1272,8 +1272,8 @@ function tampilkanNotaDipilih() {
         Depok, ${trx.tanggal}<br>
         <strong>Amil ZISWAF Al-Falah</strong>
         <div class="approval-stamp">
-          <img class="receipt-signature" src="tanda-tangan-transparent.png" alt="Tanda tangan Amil ZISWAF">
           <img class="receipt-stamp" src="stempel-transparent.png" alt="Stempel Dewan Kemakmuran Masjid Al-Falah">
+          <img class="receipt-signature" src="tanda-tangan-transparent.png?v=2" alt="Tanda tangan Amil ZISWAF">
         </div>
         <strong class="receipt-name">Randiansyah</strong>
       </div>
