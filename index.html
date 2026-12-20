@@ -461,6 +461,14 @@
               </button>
               <button
                 type="button"
+                id="btn-download-pdf"
+                class="btn btn-outline"
+                onclick="downloadKwitansiPDF()"
+              >
+                Download PDF
+              </button>
+              <button
+                type="button"
                 class="btn btn-wa"
                 onclick="kirimWAKeJamaah()"
               >
@@ -742,6 +750,12 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="ZISWAF.js?v=2"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js"
+      integrity="sha384-aBc0BOllaGWrQx51DYt978St/L7B+21jzNGc4N/jnGD0NxGwj8S/ftRgW0AkXIak"
+      crossorigin="anonymous"
+    ></script>
+    <script src="ZISWAF.js?v=3"></script>
   </body>
 </html>

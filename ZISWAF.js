@@ -1281,6 +1281,56 @@ function tampilkanNotaDipilih() {
   `;
 }
 
+async function downloadKwitansiPDF() {
+  const id = document.getElementById("select-nota").value;
+  const trx = transaksiList.find((t) => t.id === id);
+  const container = document.getElementById("receipt-printable");
+  if (
+    !trx ||
+    trx.status === "Menunggu Verifikasi" ||
+    trx.status === "Ditolak" ||
+    !container.querySelector(".receipt-header")
+  ) {
+    alert("Pilih kwitansi resmi yang sudah diverifikasi untuk diunduh.");
+    return;
+  }
+  if (typeof html2pdf !== "function") {
+    alert("Pembuat PDF belum tersedia. Periksa koneksi internet dan muat ulang halaman.");
+    return;
+  }
+
+  const button = document.getElementById("btn-download-pdf");
+  const receipt = container.cloneNode(true);
+  const namaFile = String(trx.id).replace(/[^a-zA-Z0-9_-]/g, "_");
+  button.disabled = true;
+  button.textContent = "Menyiapkan PDF...";
+  try {
+    await Promise.all(
+      Array.from(receipt.querySelectorAll("img"), async (image) => {
+        await image.decode();
+        if (!image.naturalWidth) throw new Error("Gambar kwitansi tidak dapat dimuat.");
+      }),
+    );
+    await html2pdf()
+      .set({
+        margin: 10,
+        filename: `Kwitansi-${namaFile}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        pagebreak: { mode: ["css", "legacy"] },
+      })
+      .from(receipt)
+      .save();
+  } catch (error) {
+    console.error("Gagal mengunduh PDF kwitansi:", error);
+    alert("PDF kwitansi gagal dibuat. Periksa koneksi dan coba lagi.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Download PDF";
+  }
+}
+
 // Ekspor CSV Backup
 function exportCSV() {
   const dataEkspor =
