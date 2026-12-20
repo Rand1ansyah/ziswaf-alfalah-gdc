@@ -577,6 +577,21 @@ tr:hover td {
   margin-bottom: 1.2rem;
 }
 
+.receipt-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.receipt-logo {
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex: 0 0 auto;
+}
+
 .receipt-table {
   margin-top: 0;
   margin-bottom: 1rem;
@@ -603,10 +618,44 @@ tr:hover td {
 
 .receipt-sign {
   text-align: center;
+  min-width: 250px;
 }
 
-.sign-space {
-  height: 45px;
+.approval-stamp {
+  position: relative;
+  height: 118px;
+  width: 210px;
+  margin: 2px auto 0;
+}
+
+.receipt-signature {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 155px;
+  height: 74px;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.receipt-stamp {
+  position: absolute;
+  right: 5px;
+  bottom: 0;
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+  z-index: 2;
+  opacity: 0.88;
+  transform: rotate(-4deg);
+}
+
+.receipt-name {
+  display: block;
+  border-top: 1px solid #334155;
+  width: 170px;
+  margin: -2px auto 0;
+  padding-top: 3px;
 }
 
 @media print {

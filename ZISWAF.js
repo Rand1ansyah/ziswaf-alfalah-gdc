@@ -1222,9 +1222,12 @@ function tampilkanNotaDipilih() {
   }
   container.innerHTML = `
     <div class="receipt-header">
-      <div>
-        <h2 style="color:var(--primary-dark); font-size:1.25rem;">MASJID AL-FALAH GRAND DEPOK CITY</h2>
-        <p style="font-size:0.85rem; color:var(--muted);">Unit Pengumpul Zakat (UPZ) / Panitia ZISWAF</p>
+      <div class="receipt-header-left">
+        <img class="receipt-logo" src="Alfalah.jpg" alt="Logo Masjid Al-Falah GDC">
+        <div>
+          <h2 style="color:var(--primary-dark); font-size:1.25rem;">MASJID AL-FALAH GRAND DEPOK CITY</h2>
+          <p style="font-size:0.85rem; color:var(--muted);">Unit Pengumpul Zakat (UPZ) / Panitia ZISWAF</p>
+        </div>
       </div>
       <div style="text-align:right;">
         <strong>KWITANSI RESMI</strong><br>
@@ -1268,8 +1271,11 @@ function tampilkanNotaDipilih() {
       <div class="receipt-sign">
         Depok, ${trx.tanggal}<br>
         <strong>Amil ZISWAF Al-Falah</strong>
-        <div class="sign-space"></div>
-        ( _____________________ )
+        <div class="approval-stamp">
+          <img class="receipt-signature" src="tanda-tangan-transparent.png" alt="Tanda tangan Amil ZISWAF">
+          <img class="receipt-stamp" src="stempel-transparent.png" alt="Stempel Dewan Kemakmuran Masjid Al-Falah">
+        </div>
+        <strong class="receipt-name">Randiansyah</strong>
       </div>
     </div>
   `;
