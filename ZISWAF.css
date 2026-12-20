@@ -624,7 +624,6 @@ tr:hover td {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
   height: 105px;
   width: 250px;
   margin: 2px auto 0;
@@ -637,8 +636,11 @@ tr:hover td {
 }
 
 .receipt-stamp {
+  position: relative;
+  z-index: 1;
   width: 88px;
   height: 88px;
+  margin-right: -18px;
   object-fit: contain;
   transform: rotate(-4deg);
 }
