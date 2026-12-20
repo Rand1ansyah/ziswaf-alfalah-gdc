@@ -1294,7 +1294,7 @@ async function downloadKwitansiPDF() {
     alert("Pilih kwitansi resmi yang sudah diverifikasi untuk diunduh.");
     return;
   }
-  if (typeof html2pdf !== "function") {
+  if (typeof html2pdf !== "function" || !window.jspdf?.jsPDF) {
     alert("Pembuat PDF belum tersedia. Periksa koneksi internet dan muat ulang halaman.");
     return;
   }
@@ -1311,17 +1311,37 @@ async function downloadKwitansiPDF() {
         if (!image.naturalWidth) throw new Error("Gambar kwitansi tidak dapat dimuat.");
       }),
     );
-    await html2pdf()
+    const canvas = await html2pdf()
       .set({
         margin: 10,
-        filename: `Kwitansi-${namaFile}.pdf`,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-        pagebreak: { mode: ["css", "legacy"] },
+        pagebreak: { mode: [] },
       })
       .from(receipt)
-      .save();
+      .toCanvas()
+      .get("canvas");
+    const pdf = new window.jspdf.jsPDF({
+      unit: "mm",
+      format: "a4",
+      orientation: "portrait",
+    });
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const imageWidth = Math.min(
+      pageWidth - 20,
+      ((pageHeight - 20) * canvas.width) / canvas.height,
+    );
+    const imageHeight = (imageWidth * canvas.height) / canvas.width;
+    pdf.addImage(
+      canvas.toDataURL("image/jpeg", 0.98),
+      "JPEG",
+      (pageWidth - imageWidth) / 2,
+      10,
+      imageWidth,
+      imageHeight,
+    );
+    pdf.save(`Kwitansi-${namaFile}.pdf`);
   } catch (error) {
     console.error("Gagal mengunduh PDF kwitansi:", error);
     alert("PDF kwitansi gagal dibuat. Periksa koneksi dan coba lagi.");
