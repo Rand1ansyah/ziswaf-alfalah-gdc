@@ -1295,7 +1295,9 @@ async function downloadKwitansiPDF() {
     return;
   }
   if (typeof html2pdf !== "function" || !window.jspdf?.jsPDF) {
-    alert("Pembuat PDF belum tersedia. Periksa koneksi internet dan muat ulang halaman.");
+    alert(
+      "Pembuat PDF belum tersedia. Periksa koneksi internet dan muat ulang halaman.",
+    );
     return;
   }
 
@@ -1308,7 +1310,8 @@ async function downloadKwitansiPDF() {
     await Promise.all(
       Array.from(receipt.querySelectorAll("img"), async (image) => {
         await image.decode();
-        if (!image.naturalWidth) throw new Error("Gambar kwitansi tidak dapat dimuat.");
+        if (!image.naturalWidth)
+          throw new Error("Gambar kwitansi tidak dapat dimuat.");
       }),
     );
     const canvas = await html2pdf()
